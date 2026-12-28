@@ -1,0 +1,5 @@
+Message: Patel Textiles here, half dozen laal shirts kal tak
+{"customer":"Patel Textiles","item":"shirt","qty":6,"unit":"pieces","colour":"red","deadline":"tomorrow","needs_clarification":[]}
+
+Message: 40 metre safed cotton parso
+{"customer":null,"item":"cotton","qty":40,"unit":"metres","colour":"white","deadline":"day after tomorrow","needs_clarification":[]}

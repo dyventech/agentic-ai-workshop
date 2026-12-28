@@ -1,0 +1,17 @@
+{
+  "name": "agentic-ai-slides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md",
+    "export": "slidev export slides.md"
+  },
+  "devDependencies": {
+    "@iconify-json/ph": "^1.2.2",
+    "@slidev/cli": "^53.2.0",
+    "@slidev/theme-default": "^0.25.0",
+    "@slidev/theme-seriph": "^0.25.0",
+    "playwright-chromium": "^1.65.1"
+  }
+}

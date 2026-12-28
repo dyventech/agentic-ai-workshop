@@ -1,0 +1,20 @@
+# Local presenter material and private exercises
+/instructor/archive/
+/instructor/p[0-9]*/
+
+# Local configuration, models and experiment results
+.env
+.env.*
+!.env.example
+*.gguf
+*.safetensors
+**/lab/outputs/
+
+# Development and build artifacts
+.DS_Store
+.idea/
+*.iml
+node_modules/
+.slidev/
+dist/
+target/

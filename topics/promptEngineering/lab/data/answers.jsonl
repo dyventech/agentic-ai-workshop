@@ -1,0 +1,20 @@
+{"id": "o01", "customer": null, "item": "shirt", "qty": 20, "unit": "pieces", "colour": "blue", "deadline": "friday", "needs_clarification": false}
+{"id": "o02", "customer": null, "item": "kurti", "qty": 36, "unit": "pieces", "colour": "maroon", "deadline": "before diwali", "needs_clarification": false}
+{"id": "o03", "customer": "Mehta Garments", "item": "t-shirt", "qty": 50, "unit": "pieces", "colour": "white", "deadline": "tomorrow", "needs_clarification": false}
+{"id": "o04", "customer": null, "item": null, "qty": null, "unit": null, "colour": "red", "deadline": null, "needs_clarification": true}
+{"id": "o05", "customer": null, "item": "bedsheet", "qty": 24, "unit": "pieces", "colour": "white", "deadline": "day after tomorrow", "needs_clarification": false}
+{"id": "o06", "customer": null, "item": "cotton", "qty": 100, "unit": "metres", "colour": "black", "deadline": "monday", "needs_clarification": false}
+{"id": "o07", "customer": "Sharma ji", "item": "saree", "qty": 15, "unit": "pieces", "colour": "green", "deadline": null, "needs_clarification": true}
+{"id": "o08", "customer": null, "item": "kurti", "qty": 40, "unit": "pieces", "colour": "yellow", "deadline": "today", "needs_clarification": false}
+{"id": "o09", "customer": "Patel Stores", "item": "bedsheet", "qty": 6, "unit": "sets", "colour": "blue", "deadline": "next week", "needs_clarification": false}
+{"id": "o10", "customer": null, "item": "towel", "qty": null, "unit": null, "colour": "white", "deadline": "tomorrow", "needs_clarification": true}
+{"id": "o11", "customer": null, "item": "shirt", "qty": 30, "unit": "pieces", "colour": "white", "deadline": "tomorrow", "needs_clarification": false}
+{"id": "o12", "customer": null, "item": "jeans", "qty": 12, "unit": "pieces", "colour": "black", "deadline": "saturday", "needs_clarification": false}
+{"id": "o13", "customer": null, "item": "kurti", "qty": 25, "unit": "pieces", "colour": "pink", "deadline": "before diwali", "needs_clarification": false}
+{"id": "o14", "customer": null, "item": "saree", "qty": 10, "unit": "pieces", "colour": "red", "deadline": "sunday", "needs_clarification": false}
+{"id": "o15", "customer": "Joshi Textiles", "item": "silk", "qty": 200, "unit": "metres", "colour": "golden", "deadline": "wednesday", "needs_clarification": false}
+{"id": "o16", "customer": null, "item": "shirt", "qty": 24, "unit": "pieces", "colour": null, "deadline": "tomorrow", "needs_clarification": true}
+{"id": "o17", "customer": null, "item": "kurti", "qty": 6, "unit": "pieces", "colour": "orange", "deadline": "today", "needs_clarification": false}
+{"id": "o18", "customer": null, "item": "saree", "qty": 20, "unit": "pieces", "colour": "red", "deadline": "before diwali", "needs_clarification": false}
+{"id": "o19", "customer": "Gupta Fashion", "item": "kurti", "qty": 48, "unit": "pieces", "colour": "white", "deadline": "friday", "needs_clarification": false}
+{"id": "o20", "customer": null, "item": null, "qty": null, "unit": null, "colour": null, "deadline": null, "needs_clarification": true}

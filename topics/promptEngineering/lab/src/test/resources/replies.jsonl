@@ -1,0 +1,3 @@
+{"id":"o01","reply":{"customer":null,"item":"shirt","qty":20,"unit":"pieces","colour":"blue","deadline":"friday","needs_clarification":[]}}
+{"id":"o02","reply":{"customer":null,"item":"kurti","qty":3,"unit":"pieces","colour":"maroon","deadline":"before diwali","needs_clarification":[]}}
+{"id":"o04","reply":{"customer":null,"item":null,"qty":null,"unit":null,"colour":"red","deadline":null,"needs_clarification":["Which item and how many?"]}}

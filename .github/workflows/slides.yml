@@ -1,0 +1,91 @@
+name: Workshop slides
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: topics/*/slides/package-lock.json
+
+      - name: Install PDF tools and Gujarati fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils fonts-noto-core
+          fc-match -f '%{family}\n' ':lang=gu' | grep -i gujarati
+
+      - name: Render and check the five decks in teaching order
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$PWD/handouts"
+          mkdir "$out"
+          pages=0
+          export_deck() {
+            local folder="$1" file="$out/$2.pdf" expected actual
+            pushd "topics/$folder/slides"
+            PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --no-audit --no-fund
+            npx --no-install playwright install chromium
+            npm run export -- --output "$file" --timeout 120000 --wait 1000
+            expected=$(node --input-type=module -e '
+              import { parse } from "@slidev/parser"
+              import { readFileSync } from "node:fs"
+              console.log((await parse(readFileSync("slides.md", "utf8"))).slides.length)
+            ')
+            actual=$(pdfinfo "$file" | awk '/^Pages:/ {print $2}')
+            echo "$folder — $actual pages, expected $expected"
+            test "$actual" -gt 0 && test "$actual" -eq "$expected" || exit 1
+            pages=$((pages + actual))
+            popd
+          }
+
+          export_deck promptEngineering 01-prompt-engineering
+          export_deck generativeAI 02-generative-ai
+          export_deck llmsForAgents 03-llms-for-agents
+          export_deck agenticAI 04-agentic-ai
+          export_deck multiAgentSystems 05-multi-agent-systems
+
+          cd "$out"
+          pdfunite 0*.pdf agentic-ai-workshop.pdf
+          test "$(pdfinfo agentic-ai-workshop.pdf | awk '/^Pages:/ {print $2}')" -eq "$pages"
+          echo "Five decks and a combined PDF ($pages pages)." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: workshop-slides
+          path: handouts/*.pdf
+          if-no-files-found: error
+
+  release:
+    needs: export
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: workshop-slides
+          path: handouts
+      - name: Publish checked PDFs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Agentic AI Workshop $GITHUB_REF_NAME" \
+            --notes "Download agentic-ai-workshop.pdf for the complete workshop or choose a numbered topic below." \
+            handouts/*.pdf
