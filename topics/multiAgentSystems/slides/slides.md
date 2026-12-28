@@ -324,7 +324,36 @@ class: night
 <h1 class="display">What would<br><span class="hl">you ship?</span></h1>
 <div class="sub">Bring one decision, the evidence behind it and a reason to keep or remove the reviewer.</div>
 <div class="logo-h" style="position:absolute;left:3.2rem;bottom:2rem;color:var(--butter)"></div>
-<nav class="made" aria-label="Topic resources" style="display:flex;gap:1.6rem;font-size:1rem;font-weight:600">
+
+---
+layout: default
+class: reading-page
+---
+
+<div class="kicker">05 / Multi-agent systems</div>
+<h1>Further reading</h1>
+<nav class="reading-nav" aria-label="Topic resources">
   <a href="https://github.com/dyventech/agentic-ai-workshop/tree/main/topics/multiAgentSystems/lab" target="_blank" rel="noopener noreferrer" @click.stop>Lab code ↗</a>
-  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/multiAgentSystems/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>References ↗</a>
+  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/multiAgentSystems/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>All references ↗</a>
 </nav>
+
+<div class="reading-row">
+  <div><small>Madaan et al. · 2023</small><a class="reading-link" href="https://arxiv.org/abs/2303.17651" target="_blank" rel="noopener noreferrer" @click.stop>Self-Refine ↗</a></div>
+  <span>Compare repeated feedback with the buyer’s single self-check.</span>
+</div>
+<div class="reading-row">
+  <div><small>Cemri et al. · 2025</small><a class="reading-link" href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener noreferrer" @click.stop>Multi-agent failures ↗</a></div>
+  <span>Classify the error when both reviewers overturn a correct choice.</span>
+</div>
+<div class="reading-row">
+  <div><small>Anthropic Engineering</small><a class="reading-link" href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer" @click.stop>Delegation in practice ↗</a></div>
+  <span>Which extra calls give a reviewer evidence the planner never saw?</span>
+</div>
+<div class="reading-row">
+  <div><small>AGENTS.md</small><a class="reading-link" href="https://agents.md/" target="_blank" rel="noopener noreferrer" @click.stop>Coding agent instructions ↗</a></div>
+  <span>Write test instructions for the Wednesday change. Preserve the six original cases.</span>
+</div>
+<div class="reading-row">
+  <div><small>Microsoft Research · 2024</small><a class="reading-link" href="https://arxiv.org/abs/2404.14219" target="_blank" rel="noopener noreferrer" @click.stop>Phi-3 technical report ↗</a></div>
+  <span>Which small-model benchmarks would you supplement with supplier trials?</span>
+</div>

@@ -287,7 +287,32 @@ class: night
 <h1 class="display">Know when<br><span class="hl">to stop.</span></h1>
 <div class="sub">Show the last trusted result and the next decision a dispatcher must make.</div>
 <div class="logo-h" style="position:absolute;left:3.2rem;bottom:2rem;color:var(--butter)"></div>
-<nav class="made" aria-label="Topic resources" style="display:flex;gap:1.6rem;font-size:1rem;font-weight:600">
+
+---
+layout: default
+class: reading-page
+---
+
+<div class="kicker">04 / Agentic AI</div>
+<h1>Further reading</h1>
+<nav class="reading-nav" aria-label="Topic resources">
   <a href="https://github.com/dyventech/agentic-ai-workshop/tree/main/topics/agenticAI/lab" target="_blank" rel="noopener noreferrer" @click.stop>Lab code ↗</a>
-  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/agenticAI/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>References ↗</a>
+  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/agenticAI/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>All references ↗</a>
 </nav>
+
+<div class="reading-row">
+  <div><small>Anthropic Engineering</small><a class="reading-link" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer" @click.stop>Building effective agents ↗</a></div>
+  <span>Would a fixed sequence handle pickup and a forecast timeout equally well?</span>
+</div>
+<div class="reading-row">
+  <div><small>Yao et al. · 2022</small><a class="reading-link" href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer" @click.stop>ReAct ↗</a></div>
+  <span>Map an action and its observation to a single turn in the delivery trace.</span>
+</div>
+<div class="reading-row">
+  <div><small>LangChain4j</small><a class="reading-link" href="https://docs.langchain4j.dev/tutorials/agents/" target="_blank" rel="noopener noreferrer" @click.stop>Agent workflows ↗</a></div>
+  <span>Compare the state shared by a workflow with the State record in Desk.java.</span>
+</div>
+<div class="reading-row">
+  <div><small>Anthropic Engineering</small><a class="reading-link" href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer" @click.stop>Evaluating AI agents ↗</a></div>
+  <span>How would you score a correct handoff that followed a blocked retry?</span>
+</div>

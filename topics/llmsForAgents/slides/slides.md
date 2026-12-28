@@ -306,7 +306,32 @@ class: night
 <h1 class="display">Before you<br><span class="hl">promise a price</span></h1>
 <div class="sub">Check the arguments, the calculation and the words the customer will see.</div>
 <div class="logo-h" style="position:absolute;left:3.2rem;bottom:2rem;color:var(--butter)"></div>
-<nav class="made" aria-label="Topic resources" style="display:flex;gap:1.6rem;font-size:1rem;font-weight:600">
+
+---
+layout: default
+class: reading-page
+---
+
+<div class="kicker">03 / LLMs for agents</div>
+<h1>Further reading</h1>
+<nav class="reading-nav" aria-label="Topic resources">
   <a href="https://github.com/dyventech/agentic-ai-workshop/tree/main/topics/llmsForAgents/lab" target="_blank" rel="noopener noreferrer" @click.stop>Lab code ↗</a>
-  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/llmsForAgents/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>References ↗</a>
+  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/llmsForAgents/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>All references ↗</a>
 </nav>
+
+<div class="reading-row">
+  <div><small>LangChain4j</small><a class="reading-link" href="https://docs.langchain4j.dev/tutorials/tools/" target="_blank" rel="noopener noreferrer" @click.stop>Tools and function calling ↗</a></div>
+  <span>Follow one quote from the model’s request to the calculator and back.</span>
+</div>
+<div class="reading-row">
+  <div><small>Quarkus LangChain4j</small><a class="reading-link" href="https://docs.quarkiverse.io/quarkus-langchain4j/dev/function-calling.html" target="_blank" rel="noopener noreferrer" @click.stop>Function calling in Quarkus ↗</a></div>
+  <span>How does the tool-enabled method get access to Pricing?</span>
+</div>
+<div class="reading-row">
+  <div><small>llama.cpp</small><a class="reading-link" href="https://github.com/ggml-org/llama.cpp/blob/master/docs/function-calling.md" target="_blank" rel="noopener noreferrer" @click.stop>Tool call templates ↗</a></div>
+  <span>Check the chat template if the model writes a quote without calling the tool.</span>
+</div>
+<div class="reading-row">
+  <div><small>Oracle · Java 21</small><a class="reading-link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html" target="_blank" rel="noopener noreferrer" @click.stop>BigDecimal ↗</a></div>
+  <span>Compare rounding each discounted shirt with rounding the final bill.</span>
+</div>

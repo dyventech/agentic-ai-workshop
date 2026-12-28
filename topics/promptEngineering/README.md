@@ -37,6 +37,7 @@ The [AI service](lab/src/main/java/shop/OrderAssistant.java) exposes a plain res
 
 ## Further reading
 
+- [Promptfoo assertions and metrics](https://www.promptfoo.dev/docs/configuration/expected-outputs/) — Separate checks for JSON structure and field values from judgements about the questions.
 - [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) — Read the zero-shot and few-shot definitions, then identify which runs supply examples.
 - [LangChain4j structured outputs](https://docs.langchain4j.dev/tutorials/structured-outputs/) — Compare formatting instructions with provider-supported JSON Schema.
 - [Quarkus AI Services](https://docs.quarkiverse.io/quarkus-langchain4j/dev/ai-services.html) — Trace how a Java interface becomes a model call and what the result wrapper exposes.

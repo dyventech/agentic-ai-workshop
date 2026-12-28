@@ -457,11 +457,36 @@ class: night
 <h1 class="display">What would you<br><span class="hl">let it do?</span></h1>
 <div class="sub">Show one useful draft, one failure and one check you would keep.</div>
 <div class="logo-h" style="position:absolute;left:3.2rem;bottom:2rem;color:var(--butter)"></div>
-<nav class="made" aria-label="Topic resources" style="display:flex;gap:1.6rem;font-size:1rem;font-weight:600">
-  <a href="https://github.com/dyventech/agentic-ai-workshop/tree/main/topics/promptEngineering/lab" target="_blank" rel="noopener noreferrer" @click.stop>Lab code ↗</a>
-  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/promptEngineering/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>References ↗</a>
-</nav>
 
 <!--
 Close with a concrete recommendation. Next time, the customer writes “Actually, make it two dozen.” What information should survive into the next turn?
 -->
+
+---
+layout: default
+class: reading-page
+---
+
+<div class="kicker">01 / Prompt engineering</div>
+<h1>Further reading</h1>
+<nav class="reading-nav" aria-label="Topic resources">
+  <a href="https://github.com/dyventech/agentic-ai-workshop/tree/main/topics/promptEngineering/lab" target="_blank" rel="noopener noreferrer" @click.stop>Lab code ↗</a>
+  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/promptEngineering/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>All references ↗</a>
+</nav>
+
+<div class="reading-row">
+  <div><small>Brown et al. · 2020</small><a class="reading-link" href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer" @click.stop>Few-shot learning ↗</a></div>
+  <span>What changes when you add two worked orders to the prompt?</span>
+</div>
+<div class="reading-row">
+  <div><small>LangChain4j</small><a class="reading-link" href="https://docs.langchain4j.dev/tutorials/structured-outputs/" target="_blank" rel="noopener noreferrer" @click.stop>Structured outputs ↗</a></div>
+  <span>Why can a valid Order still say 3 pieces when the buyer asked for 36?</span>
+</div>
+<div class="reading-row">
+  <div><small>Quarkus LangChain4j</small><a class="reading-link" href="https://docs.quarkiverse.io/quarkus-langchain4j/dev/ai-services.html" target="_blank" rel="noopener noreferrer" @click.stop>AI Services ↗</a></div>
+  <span>Trace the two OrderAssistant methods from prompt to return type.</span>
+</div>
+<div class="reading-row">
+  <div><small>Promptfoo</small><a class="reading-link" href="https://www.promptfoo.dev/docs/configuration/expected-outputs/" target="_blank" rel="noopener noreferrer" @click.stop>Assertions and metrics ↗</a></div>
+  <span>Design separate checks for valid JSON, correct quantities and useful questions.</span>
+</div>

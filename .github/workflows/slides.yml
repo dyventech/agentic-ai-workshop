@@ -52,6 +52,9 @@ jobs:
             links=$(pdfinfo -f "$actual" -l "$actual" -url "$file")
             grep -F "github.com/dyventech/agentic-ai-workshop/tree/main/topics/$folder/lab" <<< "$links"
             grep -F "github.com/dyventech/agentic-ai-workshop/blob/main/topics/$folder/README.md#further-reading" <<< "$links"
+            while IFS= read -r url; do
+              grep -Fq "$url" <<< "$links" || { echo "Missing PDF link in $folder — $url"; exit 1; }
+            done < <(sed -n 's/.*class="reading-link" href="\([^"]*\)".*/\1/p' slides.md)
             pages=$((pages + actual))
             popd
           }

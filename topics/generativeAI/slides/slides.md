@@ -352,7 +352,36 @@ class: night
 <h1 class="display">Keep the facts.<br><span class="hl">Change the draft.</span></h1>
 <div class="sub">Demonstrate a correction, a reset and a case that still needs a question.</div>
 <div class="logo-h" style="position:absolute;left:3.2rem;bottom:2rem;color:var(--butter)"></div>
-<nav class="made" aria-label="Topic resources" style="display:flex;gap:1.6rem;font-size:1rem;font-weight:600">
+
+---
+layout: default
+class: reading-page
+---
+
+<div class="kicker">02 / Generative AI</div>
+<h1>Further reading</h1>
+<nav class="reading-nav" aria-label="Topic resources">
   <a href="https://github.com/dyventech/agentic-ai-workshop/tree/main/topics/generativeAI/lab" target="_blank" rel="noopener noreferrer" @click.stop>Lab code ↗</a>
-  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/generativeAI/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>References ↗</a>
+  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/generativeAI/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>All references ↗</a>
 </nav>
+
+<div class="reading-row">
+  <div><small>Quarkus LangChain4j</small><a class="reading-link" href="https://docs.quarkiverse.io/quarkus-langchain4j/dev/messages-and-memory.html" target="_blank" rel="noopener noreferrer" @click.stop>Messages and memory ↗</a></div>
+  <span>How does a conversation ID keep two customers’ orders apart?</span>
+</div>
+<div class="reading-row">
+  <div><small>Vaswani et al. · 2017</small><a class="reading-link" href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer" @click.stop>Attention Is All You Need ↗</a></div>
+  <span>Use Figure 1 to locate where tokens draw on earlier context.</span>
+</div>
+<div class="reading-row">
+  <div><small>Liu et al. · 2023</small><a class="reading-link" href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener noreferrer" @click.stop>Lost in the Middle ↗</a></div>
+  <span>Move the deadline to the middle of a long chat. Does it survive?</span>
+</div>
+<div class="reading-row">
+  <div><small>Hugging Face</small><a class="reading-link" href="https://huggingface.co/docs/transformers/en/generation_strategies" target="_blank" rel="noopener noreferrer" @click.stop>Generation strategies ↗</a></div>
+  <span>Compare greedy decoding and sampling before repeating the same order.</span>
+</div>
+<div class="reading-row">
+  <div><small>llama.cpp</small><a class="reading-link" href="https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal.md" target="_blank" rel="noopener noreferrer" @click.stop>Multimodal input ↗</a></div>
+  <span>Find the projector that lets the model read the packing slip.</span>
+</div>

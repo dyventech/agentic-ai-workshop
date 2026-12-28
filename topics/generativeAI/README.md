@@ -41,6 +41,7 @@ A separate replay preserved A and B. The fresh conversation still returned an em
 
 ## Further reading
 
+- [Hugging Face generation strategies](https://huggingface.co/docs/transformers/en/generation_strategies) — Compare greedy decoding and sampling before repeating an ambiguous request.
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) — Start with Figure 1 and section 3.2 to see how attention combines context.
 - [Lost in the Middle](https://arxiv.org/abs/2307.03172) — Study the experiment that changes the position of relevant information.
 - [Quarkus messages and memory](https://docs.quarkiverse.io/quarkus-langchain4j/dev/messages-and-memory.html) — Compare conversation IDs, scope and memory windows with our CLI example.
