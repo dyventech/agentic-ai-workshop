@@ -20,7 +20,11 @@ The final session includes a coding-agent exercise and a small language model tr
 
 [Download the latest slides (ZIP)](https://github.com/dyventech/agentic-ai-workshop/releases/latest/download/workshop-slides.zip). The archive contains one PDF per topic, numbered in teaching order.
 
-To preview the PDFs, open [Workshop slides](https://github.com/dyventech/agentic-ai-workshop/actions/workflows/slides.yml), choose **Run workflow** and download the `workshop-slides` artifact. To publish a reviewed commit, push a new version tag such as `v1.0.0`. Branch pushes and manual previews leave releases unchanged.
+Publishing a GitHub release attaches the ZIP automatically. Pushing a version tag such as `0.0.2` or `v0.0.2` also creates the release if needed.
+
+For a preview, open [Workshop slides](https://github.com/dyventech/agentic-ai-workshop/actions/workflows/slides.yml), choose **Run workflow** on `main` and leave the release tag blank. Download the `workshop-slides` artifact when the run finishes.
+
+To fill in a missing ZIP, run the workflow on `main` and enter the existing release tag in the input. The workflow builds the slides from that tag and leaves any existing ZIP untouched. Running directly on a tag uses the workflow version saved in that tag.
 
 ## Start the slides
 
