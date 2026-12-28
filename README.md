@@ -18,7 +18,7 @@ The final session includes a coding-agent exercise and a small language model tr
 
 ## Download the slides
 
-[Workshop releases](https://github.com/dyventech/agentic-ai-workshop/releases/latest) include five numbered topic PDFs and `agentic-ai-workshop.pdf` for the whole workshop. Upload the combined file to Drive for a single handout.
+[Download the latest slides (ZIP)](https://github.com/dyventech/agentic-ai-workshop/releases/latest/download/workshop-slides.zip). The archive contains one PDF per topic, numbered in teaching order.
 
 To preview the PDFs, open [Workshop slides](https://github.com/dyventech/agentic-ai-workshop/actions/workflows/slides.yml), choose **Run workflow** and download the `workshop-slides` artifact. To publish a reviewed commit, push a new version tag such as `v1.0.0`. Branch pushes and manual previews leave releases unchanged.
 

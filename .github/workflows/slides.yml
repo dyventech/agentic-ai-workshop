@@ -59,10 +59,7 @@ jobs:
           export_deck agenticAI 04-agentic-ai
           export_deck multiAgentSystems 05-multi-agent-systems
 
-          cd "$out"
-          pdfunite 0*.pdf agentic-ai-workshop.pdf
-          test "$(pdfinfo agentic-ai-workshop.pdf | awk '/^Pages:/ {print $2}')" -eq "$pages"
-          echo "Five decks and a combined PDF ($pages pages)." >> "$GITHUB_STEP_SUMMARY"
+          echo "Five topic PDFs ($pages pages total)." >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v7
         with:
@@ -81,11 +78,17 @@ jobs:
         with:
           name: workshop-slides
           path: handouts
-      - name: Publish checked PDFs
+      - name: Package the five topic PDFs
+        run: |
+          set -- handouts/*.pdf
+          test "$#" -eq 5
+          zip -j workshop-slides.zip "$@"
+          unzip -t workshop-slides.zip
+      - name: Publish workshop ZIP
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "Agentic AI Workshop $GITHUB_REF_NAME" \
-            --notes "Download agentic-ai-workshop.pdf for the complete workshop or choose a numbered topic below." \
-            handouts/*.pdf
+            --notes "Download workshop-slides.zip for five numbered topic PDFs in teaching order." \
+            workshop-slides.zip
