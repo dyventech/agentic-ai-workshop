@@ -352,3 +352,7 @@ class: night
 <h1 class="display">Keep the facts.<br><span class="hl">Change the draft.</span></h1>
 <div class="sub">Demonstrate a correction, a reset and a case that still needs a question.</div>
 <div class="logo-h" style="position:absolute;left:3.2rem;bottom:2rem;color:var(--butter)"></div>
+<nav class="made" aria-label="Topic resources" style="display:flex;gap:1.6rem;font-size:1rem;font-weight:600">
+  <a href="https://github.com/dyventech/agentic-ai-workshop/tree/main/topics/generativeAI/lab" target="_blank" rel="noopener noreferrer" @click.stop>Lab code ↗</a>
+  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/generativeAI/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>References ↗</a>
+</nav>

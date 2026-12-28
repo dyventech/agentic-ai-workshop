@@ -324,3 +324,7 @@ class: night
 <h1 class="display">What would<br><span class="hl">you ship?</span></h1>
 <div class="sub">Bring one decision, the evidence behind it and a reason to keep or remove the reviewer.</div>
 <div class="logo-h" style="position:absolute;left:3.2rem;bottom:2rem;color:var(--butter)"></div>
+<nav class="made" aria-label="Topic resources" style="display:flex;gap:1.6rem;font-size:1rem;font-weight:600">
+  <a href="https://github.com/dyventech/agentic-ai-workshop/tree/main/topics/multiAgentSystems/lab" target="_blank" rel="noopener noreferrer" @click.stop>Lab code ↗</a>
+  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/multiAgentSystems/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>References ↗</a>
+</nav>

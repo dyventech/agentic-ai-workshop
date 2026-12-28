@@ -457,6 +457,10 @@ class: night
 <h1 class="display">What would you<br><span class="hl">let it do?</span></h1>
 <div class="sub">Show one useful draft, one failure and one check you would keep.</div>
 <div class="logo-h" style="position:absolute;left:3.2rem;bottom:2rem;color:var(--butter)"></div>
+<nav class="made" aria-label="Topic resources" style="display:flex;gap:1.6rem;font-size:1rem;font-weight:600">
+  <a href="https://github.com/dyventech/agentic-ai-workshop/tree/main/topics/promptEngineering/lab" target="_blank" rel="noopener noreferrer" @click.stop>Lab code ↗</a>
+  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/promptEngineering/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>References ↗</a>
+</nav>
 
 <!--
 Close with a concrete recommendation. Next time, the customer writes “Actually, make it two dozen.” What information should survive into the next turn?

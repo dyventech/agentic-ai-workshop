@@ -306,3 +306,7 @@ class: night
 <h1 class="display">Before you<br><span class="hl">promise a price</span></h1>
 <div class="sub">Check the arguments, the calculation and the words the customer will see.</div>
 <div class="logo-h" style="position:absolute;left:3.2rem;bottom:2rem;color:var(--butter)"></div>
+<nav class="made" aria-label="Topic resources" style="display:flex;gap:1.6rem;font-size:1rem;font-weight:600">
+  <a href="https://github.com/dyventech/agentic-ai-workshop/tree/main/topics/llmsForAgents/lab" target="_blank" rel="noopener noreferrer" @click.stop>Lab code ↗</a>
+  <a href="https://github.com/dyventech/agentic-ai-workshop/blob/main/topics/llmsForAgents/README.md#further-reading" target="_blank" rel="noopener noreferrer" @click.stop>References ↗</a>
+</nav>

@@ -36,7 +36,7 @@ jobs:
           mkdir "$out"
           pages=0
           export_deck() {
-            local folder="$1" file="$out/$2.pdf" expected actual
+            local folder="$1" file="$out/$2.pdf" expected actual links
             pushd "topics/$folder/slides"
             PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --no-audit --no-fund
             npx --no-install playwright install chromium
@@ -49,6 +49,9 @@ jobs:
             actual=$(pdfinfo "$file" | awk '/^Pages:/ {print $2}')
             echo "$folder — $actual pages, expected $expected"
             test "$actual" -gt 0 && test "$actual" -eq "$expected" || exit 1
+            links=$(pdfinfo -f "$actual" -l "$actual" -url "$file")
+            grep -F "github.com/dyventech/agentic-ai-workshop/tree/main/topics/$folder/lab" <<< "$links"
+            grep -F "github.com/dyventech/agentic-ai-workshop/blob/main/topics/$folder/README.md#further-reading" <<< "$links"
             pages=$((pages + actual))
             popd
           }
