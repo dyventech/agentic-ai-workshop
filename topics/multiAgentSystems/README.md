@@ -1,6 +1,6 @@
 # Multi-agent systems
 
-[Slides](slides/slides.md) | [Run the lab](lab/README.md) | [Buyer roles](lab/src/main/java/shop/Buyer.java) | [Workshop index](../../README.md)
+[Slides](slides/slides.md) | [Run the lab](lab/README.md) | [Quiz](questions.md) | [Buyer roles](lab/src/main/java/shop/Buyer.java) | [Workshop index](../../README.md)
 
 > Supplier A charges ₹95 per metre with no confirmed arrival. B charges ₹101 and confirms Friday. We need 500 metres by Friday.
 

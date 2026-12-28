@@ -1,6 +1,6 @@
 # Generative AI
 
-[Slides](slides/slides.md) | [Run the lab](lab/README.md) | [Conversation service](lab/src/main/java/shop/Counter.java) | [Next topic](../llmsForAgents/README.md)
+[Slides](slides/slides.md) | [Run the lab](lab/README.md) | [Quiz](questions.md) | [Conversation service](lab/src/main/java/shop/Counter.java) | [Next topic](../llmsForAgents/README.md)
 
 > Actually, make it two dozen.
 

@@ -1,6 +1,6 @@
 # Prompt engineering
 
-[Slides](slides/slides.md) | [Run the lab](lab/README.md) | [Prompt files](lab/prompts/) | [Next topic](../generativeAI/README.md)
+[Slides](slides/slides.md) | [Run the lab](lab/README.md) | [Quiz](questions.md) | [Prompt files](lab/prompts/) | [Next topic](../generativeAI/README.md)
 
 How do you know an AI system understood an order? Start by asking what someone will do with its answer.
 

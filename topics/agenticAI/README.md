@@ -1,6 +1,6 @@
 # Agentic AI
 
-[Slides](slides/slides.md) | [Run the lab](lab/README.md) | [Decision loop](lab/src/main/java/shop/Desk.java) | [Next topic](../multiAgentSystems/README.md)
+[Slides](slides/slides.md) | [Run the lab](lab/README.md) | [Quiz](questions.md) | [Decision loop](lab/src/main/java/shop/Desk.java) | [Next topic](../multiAgentSystems/README.md)
 
 > Quote the kurtis and check whether Friday’s truck needs a cover.
 

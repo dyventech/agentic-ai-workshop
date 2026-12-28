@@ -1,6 +1,6 @@
 # LLMs for agents
 
-[Slides](slides/slides.md) | [Run the lab](lab/README.md) | [Calculator](lab/src/main/java/shop/Pricing.java) | [Next topic](../agenticAI/README.md)
+[Slides](slides/slides.md) | [Run the lab](lab/README.md) | [Quiz](questions.md) | [Calculator](lab/src/main/java/shop/Pricing.java) | [Next topic](../agenticAI/README.md)
 
 > Quote 3 dozen kurtis.
 
