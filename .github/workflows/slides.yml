@@ -9,8 +9,6 @@ on:
         required: false
   release:
     types: [published]
-  push:
-    tags: ['[0-9]+.[0-9]+.[0-9]+', 'v[0-9]+.[0-9]+.[0-9]+']
 
 permissions:
   contents: read
@@ -85,9 +83,9 @@ jobs:
 
   release:
     needs: export
-    if: github.event_name == 'release' || github.ref_type == 'tag' || inputs.release_tag != ''
+    if: github.event_name == 'release' || inputs.release_tag != ''
     concurrency:
-      group: workshop-slides-${{ inputs.release_tag || github.event.release.tag_name || github.ref_name }}
+      group: workshop-slides-${{ inputs.release_tag || github.event.release.tag_name }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     permissions:
@@ -106,7 +104,7 @@ jobs:
       - name: Publish workshop ZIP
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.release_tag || github.event.release.tag_name || github.ref_name }}
+          TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
         run: |
           set -euo pipefail
           if assets=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'); then
@@ -115,11 +113,6 @@ jobs:
               exit 0
             fi
             gh release upload "$TAG" workshop-slides.zip --repo "$GITHUB_REPOSITORY"
-          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
-              --title "Agentic AI Workshop $TAG" \
-              --notes "Download workshop-slides.zip for seven numbered topic PDFs in teaching order." \
-              workshop-slides.zip
           else
             echo "::error::Cannot access release $TAG. Check that it exists and is published."
             exit 1

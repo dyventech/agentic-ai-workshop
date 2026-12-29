@@ -31,7 +31,7 @@ Use a general chat model for the handbook. For routing, switch `LLM_MODEL` to th
 
 [Download the latest slides (ZIP)](https://github.com/dyventech/agentic-ai-workshop/releases/latest/download/workshop-slides.zip). The archive contains one PDF per topic, numbered in teaching order.
 
-Publishing a GitHub release attaches the ZIP automatically. Pushing a version tag such as `0.0.2` or `v0.0.2` also creates the release if needed.
+Publish a GitHub release to build and attach the ZIP automatically. Pushing a tag alone skips the build.
 
 For a preview, open [Workshop slides](https://github.com/dyventech/agentic-ai-workshop/actions/workflows/slides.yml), choose **Run workflow** on `main` and leave the release tag blank. Download the `workshop-slides` artifact when the run finishes.
 

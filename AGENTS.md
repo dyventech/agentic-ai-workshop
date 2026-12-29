@@ -13,6 +13,7 @@ Read the matching skill before starting. Paths are relative to this file.
 - Create or revise a Slidev deck — [workshop-slides](instructor/skills/workshop-slides/SKILL.md)
 - Build or update a practical — [workshop-lab](instructor/skills/workshop-lab/SKILL.md)
 - Check a session before delivery — [workshop-rehearsal](instructor/skills/workshop-rehearsal/SKILL.md)
+- Prepare what to say or get live help with a slide, demo or student question — [workshop-presenter](instructor/skills/workshop-presenter/SKILL.md)
 
 Keep skills portable. Use a `SKILL.md` with `name` and `description` frontmatter. Keep workshop skills under `instructor/skills/`.
 
