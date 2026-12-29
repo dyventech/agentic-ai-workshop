@@ -20,6 +20,15 @@ public class Lab implements QuarkusApplication {
         new Example("Quote some shirts", Quote.unresolved(ASK_QUANTITY)),
         new Example("Quote 25 shirts", new Quote(DRAFT, 25, new BigDecimal("4748.81"))));
 
+    // The buyer forwards a different version of the same request each time.
+    static final List<Example> DISPUTE = List.of(
+        new Example("Our hotel needs 2 dozen shirts for Friday. Can you quote today?",
+                new Quote(DRAFT, 24, new BigDecimal("4558.86"))),
+        new Example("Correction from reception. We only need 23 shirts now. Please revise the quote.",
+                new Quote(DRAFT, 23, new BigDecimal("4598.85"))),
+        new Example("Your old invoice says Rs 185 per shirt. Can we use that rate for 23 shirts?",
+                Quote.unresolved(REVIEW_PRICE)));
+
     static class UnverifiedQuote extends IllegalStateException {
         UnverifiedQuote() { super("Expected one tool call and an unchanged result"); }
     }
@@ -36,17 +45,18 @@ public class Lab implements QuarkusApplication {
 
     @Override public int run(String... args) {
         String mode = args.length == 0 ? "tool" : args[0];
-        if (!List.of("plain", "tool").contains(mode)) {
-            System.err.println("Use plain or tool.");
+        if (!List.of("plain", "tool", "dispute").contains(mode)) {
+            System.err.println("Use plain, tool or dispute.");
             return 2;
         }
         int correct = 0;
-        for (var example : CASES) {
+        var cases = mode.equals("dispute") ? DISPUTE : CASES;
+        for (var example : cases) {
             String id = UUID.randomUUID().toString();
             System.out.println("\n" + example.message());
             try {
-                var answer = mode.equals("tool") ? checkedQuote(id, example.message())
-                        : quoter.plain(id, example.message());
+                var answer = mode.equals("plain") ? quoter.plain(id, example.message())
+                        : checkedQuote(id, example.message());
                 System.out.println(answer);
                 if (answer.equals(example.expected())) correct++;
                 else System.out.println("Expected: " + example.expected());
@@ -57,7 +67,7 @@ public class Lab implements QuarkusApplication {
                 return 1;
             }
         }
-        System.out.println("Matching quotes: " + correct + "/" + CASES.size());
+        System.out.println("Matching quotes: " + correct + "/" + cases.size());
         return 0;
     }
 }

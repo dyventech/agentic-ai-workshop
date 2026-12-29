@@ -6,6 +6,15 @@
 
 A checked quote can survive a weather outage. The question is how much the application should do before it stops and hands the rest to a person.
 
+## When the driver calls
+
+The [warehouse exercise](lab/README.md#the-truck-leaves-in-20-minutes) asks you to explain two handoffs. Both can leave the buyer with the same ₹8,379 quote.
+
+- A **stale forecast** arrived, but it was nine hours old. The shop accepts readings up to six hours old.
+- During an **outage**, neither attempt returned a forecast. Retrying again would exceed the shop’s limit.
+
+A useful handover names the missing evidence. “Quote checked. Need a current forecast before advising the driver” gives the next shift a place to start.
+
 ## Read a decision trace
 
 | Observation | Permitted next step | Reason |

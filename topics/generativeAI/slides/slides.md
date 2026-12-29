@@ -151,14 +151,38 @@ The listener shows the first line of each user message and the assistant replies
 
 ---
 
-# What does reset mean?
+# A customer switches phones
 
-<div class="chat-paper"><div class="bubble">Same colour again.</div></div>
+<div class="bubble">Make that 24. Keep the colour and day the same.</div>
 
-<div class="pair"><div class="ticket"><small>A</small>Earlier messages mention red.</div><div class="ticket yellow"><small>A-new</small>A fresh conversation has no colour evidence.</div></div>
+<div class="pair">
+  <div class="ticket"><small>Shop counter</small>The hotel ordered 18 navy shirts for Friday.</div>
+  <div class="ticket yellow"><small>New phone</small>This correction is the first message in the chat.</div>
+</div>
+
+<div class="note moss">Which details could you fill in on each screen?</div>
 
 <!--
-A new ID starts a new history. It does not delete the previous history. Ask what deletion would require.
+A fresh memory ID starts a new history. It does not erase the original conversation. The exercise simulates a new phone by using another ID.
+-->
+
+---
+
+# Find the first turn with enough context
+
+```sh
+java -Dhistory=true -jar target/quarkus-app/quarkus-run.jar handover
+```
+
+<div class="workrows">
+  <div><b>Turns 2 and 3</b><span>Same correction, different chats. Underline what only the counter has seen.</span></div>
+  <div><b>Turn 4</b><span>The customer supplies the missing details. Where did the number 24 come from?</span></div>
+</div>
+
+<div class="note moss">What would you save if another employee took over tomorrow?</div>
+
+<!--
+Inspect the actual messages sent. If a model fails to produce a valid draft, identify the turn at which the run stopped.
 -->
 
 ---
@@ -258,7 +282,7 @@ java -jar target/quarkus-app/quarkus-run.jar sample
 java -Dtemperature=0.8 -jar target/quarkus-app/quarkus-run.jar sample
 ```
 
-<div class="note">Each command asks the same question three times in separate conversations. Count invented products and changes in phrasing.</div>
+<div class="note">Lower temperatures favour the most likely next words. Each run starts three fresh chats. Count changes in wording and invented facts separately.</div>
 
 <!--
 Temperature changes how token probabilities are weighted. Three repetitions show variation but cannot prove stability.

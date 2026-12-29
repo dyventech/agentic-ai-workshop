@@ -17,6 +17,8 @@ The planner produces a draft. A second pass and an audit role each receive that 
 | Faulty summary versus original offers | Can the reviewer correct a claim when it can see the source? |
 | Model workflow versus a Java rule | Which part of this decision actually requires language interpretation? |
 
+The program labels changes for each offer pair. Imagine a reviewer fixes the 499-metre case but then accepts an unconfirmed delivery in a different case. The number correct stays the same. The shop now faces a different risk.
+
 Record each correction and each new mistake. Check the short evidence statement against the original offers, even if the choice matches the key. Six fictional cases are enough for a demonstration and too few to estimate a production error rate.
 
 ## When review made a decision worse
@@ -31,7 +33,7 @@ The draft scored **5/6**. Self-check and audit each scored **4/6**. On `short`, 
 
 ## Closing exercise — change the software
 
-The [offer rule](lab/src/main/java/shop/Offers.java) recognises Thursday and Friday. Wednesday now counts too. In a disposable copy, ask a coding agent or a partner to inspect the rule and propose a failing test. Preserve the existing six cases. Use the two Wednesday offers in `change` to compare Java and the model before and after the edit. Review the diff and run the tests before accepting the change.
+The [offer rule](lab/src/main/java/shop/Offers.java) recognises Thursday and Friday. Wednesday now counts too. In a disposable copy, use the [lab instructions](lab/AGENTS.md) and ask a coding agent or a partner to inspect the rule and propose a failing test. Preserve the existing six cases. Use the two Wednesday offers in `change` to compare Java and the model before and after the edit. Review the diff and run the tests before accepting the change.
 
 ## Closing exercise — trial a small language model
 

@@ -1,6 +1,6 @@
 # Multi-agent systems quiz
 
-Choose one answer per question. Each question is worth one point.
+Choose one answer per question. Ten questions, one point each.
 
 ## 1. What does assigning different roles to two calls of the same model change directly?
 
@@ -57,3 +57,17 @@ Choose one answer per question. Each question is worth one point.
 - B. Check that the project compiles and ask the coding agent to explain the change.
 - C. Run the original tests and accept the patch if no files outside the rule changed.
 - D. Replace the original examples with the new case and check that it passes.
+
+## 9. A planner and a reviewer each get 8 out of 10 cases right. What can you conclude from these totals alone?
+
+- A. The reviewer corrected exactly two mistakes.
+- B. The reviewer agreed with every draft.
+- C. They had equal accuracy, but may have failed on different cases.
+- D. The reviewer made both of the planner’s mistakes worse.
+
+## 10. For each input, a planner produces one draft. A self-check and a separate reviewer each receive that same draft. With no retries, how many model calls are needed for six inputs?
+
+- A. 18
+- B. 12
+- C. 24
+- D. 36

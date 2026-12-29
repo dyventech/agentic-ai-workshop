@@ -29,11 +29,11 @@ The [AI service](lab/src/main/java/shop/OrderAssistant.java) exposes a plain res
 
 *We tested Qwen3.5-4B (UD-Q4_K_XL) on CPU through a temporary llama.cpp adapter. Text runs used temperature 0. Your llama.app results may differ.*
 
-`structured o02` correctly converted three dozen to 36 pieces. On `review o04`, “same as last order, but red” matched the key even though the model asked four questions. The key checks whether a question exists. The reviewer said REVISE, then incorrectly assumed access to previous orders.
+`structured o02` correctly converted three dozen to 36 pieces. For o04, “same as last order, but red” matched the key even though the model asked four questions. The key checks whether a question exists.
 
 **Try one change.** Add this example to [clarify.txt](lab/prompts/clarify.txt). “For ‘same as before, but blue’, keep blue and ask ‘Which item and how many?’ Leave an omitted deadline alone.”
 
-**Retest** with `review o04` and `review o16`. For o04, look for red and a question covering product and quantity. For o16, check that the model keeps 24 shirts and asks only about colour. Judge the reviewer’s reason against the original message.
+**Retest** with `clarify o04` and `clarify o16`. For o04, look for red and a question covering product and quantity. For o16, check that the model keeps 24 shirts and asks only about colour.
 
 ## Further reading
 

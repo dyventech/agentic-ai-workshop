@@ -381,38 +381,19 @@ No rebuild is needed for text files. Have pairs read their questions aloud and r
 
 ---
 
-# Would the answer help the shop?
+# Could you pack the order now?
 
-<div class="bubble">same as last order, but red</div>
+<div class="bubble">Same as last order, but red.</div>
 
-<div class="pair"><div class="ticket"><small>Possible question</small>Which item?</div><div class="ticket yellow"><small>Possible question</small>Which item and how many?</div></div>
+<div class="pair">
+  <div class="ticket"><small>First question</small>Which item?</div>
+  <div class="ticket yellow"><small>Second question</small>Which item and how many?</div>
+</div>
 
-```sh
-java -jar target/quarkus-app/quarkus-run.jar review o04
-```
-
-<div class="note">Both ask a question. Which reply would let you finish the draft?</div>
-
-<!--
-Compare the key with the separate USEFUL or REVISE verdict. This is a fresh call to the same model. Challenge its reason using the customer’s words.
--->
-
----
-
-# What changes between runs?
-
-<div class="lead">Temperature changes how the model samples possible next tokens. Lower values usually concentrate the choices.</div>
-
-```sh
-java -Dtemperature=0.8 -jar target/quarkus-app/quarkus-run.jar clarify o04
-java -Dtemperature=0.8 -jar target/quarkus-app/quarkus-run.jar clarify o04
-```
-
-<div class="note">Compare the questions word for word. Did the meaning change?</div>
-<div class="cap">Look in outputs/ for separate logs. Each live run records its prompt and settings.</div>
+<div class="note moss">The buyer replies “shirts”. What’s still missing?</div>
 
 <!--
-Equal answers on two runs cannot prove determinism. Compare timing and input tokens only where the server reports them.
+Have pairs play buyer and shopkeeper. Both questions pass the automatic presence check. Only one asks for the quantity.
 -->
 
 ---

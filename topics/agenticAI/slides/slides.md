@@ -235,16 +235,37 @@ Remove the retry instruction from Dispatcher.java, rebuild and rerun. Check whet
 
 ---
 
-# Read the trace
+# The truck leaves in 20 minutes
 
-<div class="chat-paper"><div class="bubble">QUOTE → INR 8379.00 · FORECAST → REVIEW · STOP → HANDOFF</div></div>
+<div class="lead">The driver needs a cover recommendation. The buyer is waiting for the quote.</div>
 
-<div class="note">Which evidence was rejected? What would a human need to resume work?</div>
+```sh
+java -jar target/quarkus-app/quarkus-run.jar incident
+```
 
-<div v-click class="note">A stale response is different from a timeout. This policy retries only the timeout.</div>
+<div class="workrows">
+  <div><b>STALE</b><span>The forecast says 10% rain. How old was it?</span></div>
+  <div><b>RECOVER</b><span>Which attempt supplied usable evidence?</span></div>
+  <div><b>OUTAGE</b><span>What can you still pass to the next shift?</span></div>
+</div>
 
 <!--
-Show STALE and OUTAGE side by side. Ask which one could use a different data source.
+If the planner stops early, use the printed trace to explain why a reading may be absent. All services are simulated.
+-->
+
+---
+
+# Leave a note for the next shift
+
+<div class="pair">
+  <div class="ticket"><small>What we know</small>Copy the checked quote and the last observed forecast result.</div>
+  <div class="ticket yellow"><small>What we still need</small>Name the missing evidence and who should get it.</div>
+</div>
+
+<div class="note moss">Could a colleague act on your note without repeating the quote or guessing the weather?</div>
+
+<!--
+Contrast a nine-hour-old reading with two timeouts. The same HANDOFF status can have different causes.
 -->
 
 ---

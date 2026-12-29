@@ -36,7 +36,7 @@ jobs:
           sudo apt-get install -y poppler-utils fonts-noto-core
           fc-match -f '%{family}\n' ':lang=gu' | grep -i gujarati
 
-      - name: Render and check the five decks in teaching order
+      - name: Render and check the seven decks in teaching order
         shell: bash
         run: |
           set -euo pipefail
@@ -72,8 +72,10 @@ jobs:
           export_deck llmsForAgents 03-llms-for-agents
           export_deck agenticAI 04-agentic-ai
           export_deck multiAgentSystems 05-multi-agent-systems
+          export_deck openKnowledgeFormat 06-open-knowledge-format
+          export_deck decisionModels 07-decision-models
 
-          echo "Five topic PDFs ($pages pages total)." >> "$GITHUB_STEP_SUMMARY"
+          echo "Seven topic PDFs ($pages pages total)." >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v7
         with:
@@ -95,10 +97,10 @@ jobs:
         with:
           name: workshop-slides
           path: handouts
-      - name: Package the five topic PDFs
+      - name: Package the seven topic PDFs
         run: |
           set -- handouts/*.pdf
-          test "$#" -eq 5
+          test "$#" -eq 7
           zip -j workshop-slides.zip "$@"
           unzip -t workshop-slides.zip
       - name: Publish workshop ZIP
@@ -116,7 +118,7 @@ jobs:
           elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
               --title "Agentic AI Workshop $TAG" \
-              --notes "Download workshop-slides.zip for five numbered topic PDFs in teaching order." \
+              --notes "Download workshop-slides.zip for seven numbered topic PDFs in teaching order." \
               workshop-slides.zip
           else
             echo "::error::Cannot access release $TAG. Check that it exists and is published."

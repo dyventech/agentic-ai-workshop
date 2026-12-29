@@ -1,6 +1,6 @@
 # Agentic AI quiz
 
-Choose one answer per question. Each question is worth one point.
+Choose one answer per question. Ten questions, one point each.
 
 ## 1. What distinguishes a model-directed agent loop from a fixed sequence of steps?
 
@@ -57,3 +57,17 @@ Choose one answer per question. Each question is worth one point.
 - B. Reject the response and preserve the last verified state.
 - C. Execute the first action in the list of allowed actions.
 - D. Repeat the last successful action without checking state.
+
+## 9. An agent needs a current reading. A lookup returns a value from yesterday, beyond the allowed age. How should the agent treat it?
+
+- A. Accept it because the lookup succeeded.
+- B. Treat it as a timeout and assume no data arrived.
+- C. Use the value if it falls within the normal range.
+- D. Flag the reading as stale and leave the decision open.
+
+## 10. Two agents both hand a task to a person. One exhausted its allowed retries. The other stopped before attempting a lookup. Which evaluation would distinguish them?
+
+- A. Compare each action trace with the permitted steps and retry policy.
+- B. Count how many tasks ended in a handoff.
+- C. Compare the length of the two handoff messages.
+- D. Check whether both agents used the same final status.

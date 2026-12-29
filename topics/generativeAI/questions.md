@@ -1,6 +1,6 @@
 # Generative AI quiz
 
-Choose one answer per question. Each question is worth one point.
+Choose one answer per question. Ten questions, one point each.
 
 ## 1. When a language model generates a reply, what does it typically predict at each step?
 
@@ -57,3 +57,17 @@ Choose one answer per question. Each question is worth one point.
 - B. Generate a fresh memory ID for every incoming message.
 - C. Reuse one authorized conversation ID per conversation.
 - D. Share one history and add the user’s name to each prompt.
+
+## 9. A user corrects a name, and the model uses the new spelling in its next reply. The application included the correction in the request. What does this demonstrate?
+
+- A. The model can use information supplied in context.
+- B. The correction has updated the model’s weights.
+- C. The tokenizer has permanently added the name.
+- D. Every future conversation will use the new spelling.
+
+## 10. A team suspects that a model overlooks facts in the middle of long documents. Which experiment best tests that idea?
+
+- A. Compare short documents with long ones on different subjects.
+- B. Ask the same question in three different languages.
+- C. Move the same fact between the start, middle and end while keeping the question and document length fixed.
+- D. Change the sampling temperature each time the fact moves.

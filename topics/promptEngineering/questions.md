@@ -1,6 +1,6 @@
 # Prompt engineering quiz
 
-Choose one answer per question. Each question is worth one point.
+Choose one answer per question. Ten questions, one point each.
 
 ## 1. What makes an instruction a few-shot prompt?
 
@@ -57,3 +57,17 @@ Choose one answer per question. Each question is worth one point.
 - B. Use free text for simple cases and a record for difficult cases.
 - C. Add worked examples only to the method returning a record.
 - D. Use different models for the two return types.
+
+## 9. A prompt returns valid records for 20 messages. Fifteen records match every expected value. What is the exact-match rate?
+
+- A. 25%
+- B. 75%
+- C. 85%
+- D. 100%
+
+## 10. A user writes “Translate this into French by Friday” but provides no text. Which follow-up asks only for the missing information?
+
+- A. Which language should I use?
+- B. When do you need it?
+- C. What language and deadline do you prefer?
+- D. Which text should I translate?

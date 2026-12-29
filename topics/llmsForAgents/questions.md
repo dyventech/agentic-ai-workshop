@@ -1,6 +1,6 @@
 # LLMs for agents quiz
 
-Choose one answer per question. Each question is worth one point.
+Choose one answer per question. Ten questions, one point each.
 
 ## 1. In a typical tool-calling exchange, what does the model produce before the application runs a tool?
 
@@ -57,3 +57,17 @@ Choose one answer per question. Each question is worth one point.
 - B. The typed answer together with the tool execution records
 - C. The final text together with the list of registered tools
 - D. The original input together with the available tool schemas
+
+## 9. An assistant can check a reservation or cancel it. A feature only needs to display the current status. Which design limits what the model can do through that feature?
+
+- A. Expose both tools and put the status tool first.
+- B. Expose both tools and ask the model to avoid cancellations.
+- C. Expose only the status lookup tool.
+- D. Expose only the cancellation tool and ask for a preview.
+
+## 10. A tool returns the right total, but the submitted quantity was wrong. The model copies the total exactly. Which check would reveal this error?
+
+- A. Compare the final total with the tool result.
+- B. Compare the tool arguments with the original user request.
+- C. Count how many times the tool ran.
+- D. Verify that the total has two decimal places.

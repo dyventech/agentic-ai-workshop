@@ -1,5 +1,7 @@
 # Local presenter material and private exercises
 /instructor/archive/
+/instructor/quiz-answers.md
+/instructor/create-quizzes.gs
 /instructor/p[0-9]*/
 
 # Local configuration, models and experiment results

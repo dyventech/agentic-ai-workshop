@@ -17,6 +17,12 @@ public class Lab implements QuarkusApplication {
         return List.of(draft, service.reconsider(packet), service.audit(packet));
     }
 
+    static String effect(Choice expected, Choice draft, Choice reviewed) {
+        if (draft == reviewed) return draft == expected ? "still correct" : "still wrong";
+        if (draft == expected) return "regression";
+        return reviewed == expected ? "correction" : "changed but still wrong";
+    }
+
     @Override public int run(String... args) {
         String mode = args.length == 0 ? "live" : args[0];
         if (!Set.of("live", "stress", "change").contains(mode)) {
@@ -40,6 +46,9 @@ public class Lab implements QuarkusApplication {
             for (var offers : cases) {
                 var decisions = compare(offers, buyer);
                 System.out.println(offers.name() + " | expected " + offers.key() + " | Java " + offers.rule() + " | " + decisions);
+                var draft = decisions.getFirst().choice();
+                System.out.println("  Self-check: " + effect(offers.key(), draft, decisions.get(1).choice())
+                        + " | Reviewer: " + effect(offers.key(), draft, decisions.get(2).choice()));
                 for (int i = 0; i < decisions.size(); i++)
                     if (decisions.get(i).choice() == offers.key()) correct[i]++;
             }

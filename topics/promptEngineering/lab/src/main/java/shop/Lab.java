@@ -36,7 +36,7 @@ public class Lab implements QuarkusApplication {
         if (mode.equals("baseline")) return Files.readString(Path.of("prompts/baseline.txt")).strip();
         String text = Files.readString(Path.of("prompts/rules.txt"));
         if (!mode.equals("rules")) text += "\n" + Files.readString(Path.of("prompts/examples.txt"));
-        if (mode.equals("clarify") || mode.equals("review")) text += "\n" + Files.readString(Path.of("prompts/clarify.txt"));
+        if (mode.equals("clarify")) text += "\n" + Files.readString(Path.of("prompts/clarify.txt"));
         return text.strip();
     }
 
@@ -44,14 +44,14 @@ public class Lab implements QuarkusApplication {
     public int run(String... args) throws Exception {
         String mode = args.length == 0 ? "structured" : args[0];
         String pick = args.length > 1 ? args[1] : "o02";
-        boolean structured = Set.of("structured", "clarify", "review").contains(mode);
+        boolean structured = Set.of("structured", "clarify").contains(mode);
         var orders = rows("orders");
         var answers = rows("answers");
         if (!orders.keySet().equals(answers.keySet())) throw new IllegalStateException("Order and answer IDs differ");
-        if (!Set.of("baseline","rules","examples","structured","clarify","review").contains(mode)
+        if (!Set.of("baseline","rules","examples","structured","clarify").contains(mode)
                 || (!pick.equals("all") && !orders.containsKey(pick)) || args.length > 2
                 || !(temperature >= 0 && temperature <= 2)) {
-            System.err.println("Usage: [baseline|rules|examples|structured|clarify|review] [order ID|all]");
+            System.err.println("Usage: [baseline|rules|examples|structured|clarify] [order ID|all]");
             return 2;
         }
 
@@ -105,18 +105,6 @@ public class Lab implements QuarkusApplication {
                 } catch (JsonProcessingException | IllegalArgumentException e) {
                     row.put("invalid", true);
                     System.out.println("Invalid order. Check the result against Order.java.");
-                }
-                if (mode.equals("review") && row.has("different") && response instanceof Order order) {
-                    try {
-                        var review = assistant.review(message, order);
-                        row.set("review", json.valueToTree(review));
-                        System.out.println("Question review: " + review);
-                    } catch (RuntimeException failure) {
-                        row.put("reviewError", failure.getClass().getSimpleName());
-                        output.write(json.writeValueAsString(row) + "\n");
-                        System.err.println("Question review failed. Extraction saved.");
-                        return 1;
-                    }
                 }
                 output.write(json.writeValueAsString(row) + "\n");
             }

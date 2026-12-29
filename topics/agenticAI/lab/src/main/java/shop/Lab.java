@@ -10,13 +10,20 @@ public class Lab implements QuarkusApplication {
     @Inject Dispatcher dispatcher;
 
     @Override public int run(String... args) {
-        if (args.length > 1 || (args.length == 1 && !"live".equals(args[0]))) {
-            System.err.println("Use live.");
+        String mode = args.length == 0 ? "live" : args[0];
+        if (args.length > 1 || !java.util.Set.of("live", "incident").contains(mode)) {
+            System.err.println("Use live or incident.");
             return 2;
         }
-        for (Case scenario : Case.values()) {
+        var cases = mode.equals("incident") ? new Case[]{Case.STALE, Case.RECOVER, Case.OUTAGE} : Case.values();
+        for (Case scenario : cases) {
             var report = Desk.run(scenario, state -> dispatcher.next(state).action());
-            System.out.println(scenario + " " + report);
+            System.out.println("\n" + scenario + " | " + report.status() + " | quote " + report.quote());
+            report.trace().forEach(step -> System.out.println("  " + step));
+            if (report.weather() != null && report.weather() != Weather.TIMEOUT) {
+                System.out.printf("  Reading was %d hours old, rain chance %d%%%n",
+                        scenario.forecast.age(), scenario.forecast.rain());
+            }
             if (report.status() == Status.UNAVAILABLE) {
                 System.err.println("Planner unavailable. Check llama.app, LLM_MODEL and the mapped response.");
                 return 1;

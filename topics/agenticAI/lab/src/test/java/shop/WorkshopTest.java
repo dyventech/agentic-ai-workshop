@@ -77,4 +77,31 @@ class WorkshopTest {
         assertNull(report.quote());
         assertEquals(1, report.trace().size());
     }
+
+    @Test void staleEvidenceAndFailedCallsNeedDifferentResponses() {
+        var stale = Desk.run(Case.STALE, WorkshopTest::policy);
+        var outage = Desk.run(Case.OUTAGE, WorkshopTest::policy);
+        assertEquals(stale.quote(), outage.quote());
+        assertEquals(Weather.REVIEW, stale.weather());
+        assertEquals(Weather.TIMEOUT, outage.weather());
+        assertEquals(1, stale.trace().stream().filter(s -> s.startsWith("FORECAST")).count());
+        assertEquals(2, outage.trace().stream().filter(s -> s.startsWith("FORECAST")).count());
+    }
+
+    @Inject Lab lab;
+
+    @Test void incidentReplaysOnlyTheThreeInterruptedDeliveries() {
+        int first = model.calls.size();
+        for (var action : List.of(QUOTE, FORECAST, STOP,
+                QUOTE, FORECAST, FORECAST, STOP,
+                QUOTE, FORECAST, FORECAST, STOP)) {
+            model.replies.add(AiMessage.from("{\"action\":\"" + action + "\"}"));
+        }
+        assertEquals(0, lab.run("incident"));
+        var calls = model.calls.subList(first, model.calls.size());
+        assertEquals(11, calls.size());
+        assertTrue(calls.get(2).messages().toString().contains("REVIEW"));
+        assertTrue(calls.get(6).messages().toString().contains("DRY_PLAN"));
+        assertTrue(calls.get(10).messages().toString().contains("TIMEOUT"));
+    }
 }

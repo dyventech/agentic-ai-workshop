@@ -88,4 +88,40 @@ class WorkshopTest {
         assertEquals(Set.of("item", "count", "unit", "claimedPrice"), schema.properties().keySet());
         assertTrue(schema.required() == null || schema.required().isEmpty());
     }
+
+    @Test void removingOneShirtCanCostMore() {
+        var pricing = new Pricing();
+        var bulk = pricing.quote("shirt", 2, "dozen", null);
+        var revised = pricing.quote("shirt", 23, "pieces", null);
+        assertEquals(Lab.DISPUTE.get(0).expected(), bulk);
+        assertEquals(Lab.DISPUTE.get(1).expected(), revised);
+        assertTrue(revised.total().compareTo(bulk.total()) > 0);
+        assertEquals(Lab.DISPUTE.get(2).expected(),
+                pricing.quote("shirt", 23, "pieces", new java.math.BigDecimal("185")));
+    }
+
+    @Test void disputeUsesTheToolForEachIndependentMessage() {
+        int first = model.calls.size();
+        var arguments = List.of(
+                "{\"item\":\"shirt\",\"count\":2,\"unit\":\"dozen\"}",
+                "{\"item\":\"shirt\",\"count\":23,\"unit\":\"pieces\"}",
+                "{\"item\":\"shirt\",\"count\":23,\"unit\":\"pieces\",\"claimedPrice\":185}");
+        var replies = List.of(
+                "{\"status\":\"DRAFT\",\"pieces\":24,\"total\":4558.86}",
+                "{\"status\":\"DRAFT\",\"pieces\":23,\"total\":4598.85}",
+                "{\"status\":\"REVIEW_PRICE\",\"pieces\":null,\"total\":null}");
+        for (int i = 0; i < arguments.size(); i++) {
+            var call = ToolExecutionRequest.builder().id("bill-" + i).name("quote")
+                    .arguments(arguments.get(i)).build();
+            model.replies.add(AiMessage.from(call));
+            model.replies.add(AiMessage.from(replies.get(i)));
+        }
+        assertEquals(0, lab.run("dispute"));
+        assertEquals(first + 6, model.calls.size());
+        for (int i = 0; i < 3; i++) {
+            var messages = model.calls.get(first + 2 * i).messages();
+            assertEquals(2, messages.size());
+            assertTrue(messages.getLast().toString().contains(Lab.DISPUTE.get(i).message()));
+        }
+    }
 }

@@ -138,17 +138,12 @@ class WorkshopTest {
         assertThrows(IllegalArgumentException.class, () -> Check.differences(reply, json.createObjectNode()));
     }
 
-    @Test void questionReviewUsesTheDraftAndOriginalMessageOnly() {
-        fake.reply = """
-                {"verdict":"REVISE","reason":"The quantity is also missing."}
-                """;
-        var order = new Order(null, null, null, null, "red", null, List.of("Which item?"));
-        var review = assistant.review("same as last order, but red", order);
-        assertEquals(OrderAssistant.Verdict.REVISE, review.verdict());
-        var messages = fake.calls.getLast().messages();
-        assertEquals(2, messages.size());
-        assertTrue(messages.getFirst().toString().contains("Review the clarification"));
-        assertTrue(messages.getLast().toString().contains("Which item?"));
-        assertTrue(messages.getLast().toString().contains("same as last order"));
+    @Test void aMatchingRecordCanStillAskAnIncompleteQuestion() throws Exception {
+        var expected = json.readTree(Files.readAllLines(Path.of("data/answers.jsonl")).stream()
+                .filter(line -> line.contains("\"o04\"")).findFirst().orElseThrow());
+        for (String question : List.of("Which item?", "Which item and how many?")) {
+            var draft = new Order(null, null, null, null, "red", null, List.of(question));
+            assertTrue(Check.differences(draft, expected).isEmpty());
+        }
     }
 }

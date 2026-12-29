@@ -21,6 +21,13 @@ public class Lab implements QuarkusApplication {
         new Turn("B", "Summarise my order."),
         new Turn("A-new", "Same colour again."));
 
+    // A shift change. The customer repeats the same correction on a new phone.
+    static final List<Turn> HANDOVER = List.of(
+        new Turn("counter", "Please keep 18 navy shirts for the hotel staff. We need them on Friday."),
+        new Turn("counter", "Make that 24. Keep the colour and day the same."),
+        new Turn("phone", "Make that 24. Keep the colour and day the same."),
+        new Turn("phone", "These are the navy shirts for the hotel staff, due Friday."));
+
     static final List<String> TRANSLATIONS = List.of(
         "Send 20 white shirts tomorrow.",
         "Kal 20 safed shirt bhejo.",
@@ -39,6 +46,7 @@ public class Lab implements QuarkusApplication {
         try {
             switch (mode) {
                 case "chat" -> TURNS.forEach(t -> ask(t.chat(), t.message()));
+                case "handover" -> HANDOVER.forEach(t -> ask(t.chat(), t.message()));
                 case "languages" -> {
                     for (int i = 0; i < TRANSLATIONS.size(); i++)
                         ask("language-" + i, TRANSLATIONS.get(i));
@@ -50,7 +58,7 @@ public class Lab implements QuarkusApplication {
                     var label = ImageContent.from(Path.of("label.png"), "image/png");
                     System.out.println(counter.read("label", label.image()));
                 }
-                default -> { System.err.println("Use chat, languages, sample or vision."); return 2; }
+                default -> { System.err.println("Use chat, handover, languages, sample or vision."); return 2; }
             }
             return 0;
         } catch (RuntimeException e) {

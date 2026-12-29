@@ -23,7 +23,8 @@ Four hours including the closing workshop
 35–80  Rehearse the handoff and inspect six inputs before running the comparison.
 80–115  Audit corrections, regressions and the misleading summary.
 115–125  Break.
-125–180  Make the Wednesday change in a copy. Review the diff and rerun the tests.
+125–150  Write the acceptance cases with a partner.
+150–180  Demonstrate the coding agent in a copy. Review its diff and run the tests.
 180–225  Compare two model sizes and time a manual review.
 225–240  Present one recommendation with its limitations.
 -->
@@ -159,7 +160,7 @@ Read one row together, then assign one case per pair. If inference fails, use th
 
 <div class="pair"><div class="ticket"><small>Correction</small>The planner chooses A for 499 m. The reviewer switches to B.</div><div class="ticket yellow"><small>Regression</small>The planner selects an eligible A. A reviewer switches to the more expensive B.</div></div>
 
-<div v-click class="note">Equal totals can hide different mistakes. Pair the decisions case by case.</div>
+<div v-click class="note">Find one change in the output. Which sentence in the original offers justifies it?</div>
 
 <!--
 Examples only. Inspect the observed evidence for a right choice supported by a wrong reason.
@@ -233,6 +234,22 @@ java -jar target/quarkus-app/quarkus-run.jar change
 
 <!--
 Run java -jar target/quarkus-app/quarkus-run.jar change. This is a deliberate limitation of the teaching fixture. Use 500 m for both suppliers and give A the cheaper rate. Keep the existing benchmark unchanged.
+-->
+
+---
+
+# What should the coding agent read?
+
+<div class="workrows">
+  <div><b>AGENTS.md</b><span>The lab’s build commands and the six supplier cases to preserve.</span></div>
+  <div><b>Offers.java</b><span>Find the rule that rejects a confirmed Wednesday delivery.</span></div>
+  <div><b>WorkshopTest.java</b><span>Use the existing tests to see what the shop already relies on.</span></div>
+</div>
+
+<div class="note moss">What would a passing test need to prove before you accept the change?</div>
+
+<!--
+Open the lab directory in a disposable copy. Ask the coding agent to explain the rule before proposing a patch.
 -->
 
 ---

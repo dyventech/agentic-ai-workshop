@@ -18,6 +18,12 @@ The model interprets a message. The application looks up the rate, checks the un
 
 A tool is a function the model can request. The [service](lab/src/main/java/shop/Quoter.java) registers the pricing method, and LangChain4j manages the exchange. The tool sees the proposed arguments. It cannot detect a price conflict if the model silently drops the buyer’s claimed price.
 
+## How can one fewer shirt cost more?
+
+In the [hotel invoice exercise](lab/README.md#investigate-a-disputed-bill), removing one shirt saves ₹199.95 but loses a ₹239.94 discount on the original order. The bill goes up by ₹39.99.
+
+The hotel then asks for a rate from an old invoice. The model needs to pass that amount to the tool. The shop decides whether to honour it. Look at the arguments before blaming the arithmetic.
+
 ## Diagnose the first mistake
 
 1. Compare the original message with the tool arguments. Did “three dozen” become “three pieces”?

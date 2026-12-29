@@ -8,13 +8,24 @@ Each study guide includes worked examples, practice tasks and references for fur
 
 | Study guide | Objective | Slides | Lab | Hours |
 |---|---|---|---|---:|
-| [Prompt engineering](topics/promptEngineering/README.md) | Extract multilingual orders and find lost details. | [Deck](topics/promptEngineering/slides/slides.md) | [Run](topics/promptEngineering/lab/README.md) | 3 |
-| [Generative AI](topics/generativeAI/README.md) | Test conversation history, sampling, language and images. | [Deck](topics/generativeAI/slides/slides.md) | [Run](topics/generativeAI/lab/README.md) | 6 |
-| [LLMs for agents](topics/llmsForAgents/README.md) | Verify tool arguments and calculate a quote. | [Deck](topics/llmsForAgents/slides/slides.md) | [Run](topics/llmsForAgents/lab/README.md) | 5 |
-| [Agentic AI](topics/agenticAI/README.md) | Choose a next action, retry a lookup and stop safely. | [Deck](topics/agenticAI/slides/slides.md) | [Run](topics/agenticAI/lab/README.md) | 4 |
-| [Multi-agent systems](topics/multiAgentSystems/README.md) | Compare a planner, a second pass and a reviewer. | [Deck](topics/multiAgentSystems/slides/slides.md) | [Run](topics/multiAgentSystems/lab/README.md) | 4 |
+| [Prompt engineering](topics/promptEngineering/README.md) | Extract multilingual orders and ask for only the missing details. | [Deck](topics/promptEngineering/slides/slides.md) | [Run](topics/promptEngineering/lab/README.md) | 3 |
+| [Generative AI](topics/generativeAI/README.md) | Trace a correction across chats and check facts across languages and images. | [Deck](topics/generativeAI/slides/slides.md) | [Run](topics/generativeAI/lab/README.md) | 6 |
+| [LLMs for agents](topics/llmsForAgents/README.md) | Use a pricing tool to explain why a smaller order costs more. | [Deck](topics/llmsForAgents/slides/slides.md) | [Run](topics/llmsForAgents/lab/README.md) | 5 |
+| [Agentic AI](topics/agenticAI/README.md) | Investigate a forecast failure and leave a note for the next shift. | [Deck](topics/agenticAI/slides/slides.md) | [Run](topics/agenticAI/lab/README.md) | 4 |
+| [Multi-agent systems](topics/multiAgentSystems/README.md) | Check which supplier decisions a reviewer fixed or made worse. | [Deck](topics/multiAgentSystems/slides/slides.md) | [Run](topics/multiAgentSystems/lab/README.md) | 4 |
 
-The final session includes a coding-agent exercise and a small language model trial for the shop.
+The multi-agent session closes with a [coding-agent exercise](topics/multiAgentSystems/lab/README.md#direct-a-coding-agent) and a small language model trial for the shop.
+
+## Extension practicals
+
+These two practicals run independently.
+
+| Study guide | Objective | Slides | Lab |
+|---|---|---|---|
+| [Open Knowledge Format](topics/openKnowledgeFormat/README.md) | Find a rule through handbook links and explain when embedding search would help. | [Deck](topics/openKnowledgeFormat/slides/slides.md) | [Run](topics/openKnowledgeFormat/lab/README.md) |
+| [Decision models](topics/decisionModels/README.md) | Decide when to forward a message and when to ask the student for details. | [Deck](topics/decisionModels/slides/slides.md) | [Run](topics/decisionModels/lab/README.md) |
+
+Use a general chat model for the handbook. For routing, switch `LLM_MODEL` to the [Jev-style decision GGUF](https://huggingface.co/chaoliangUNSW/Jev-Style-Qwen3.5-2B-Decision-GGUF) and use an endpoint that returns token log probabilities.
 
 ## Download the slides
 
@@ -57,6 +68,10 @@ java -jar target/quarkus-app/quarkus-run.jar structured o02
 On Windows use PowerShell with `$env:LLM_MODEL = 'your-model-id'` and `.\mvnw.cmd package`. Keep the same terminal for subsequent runs. Each lab also runs its main experiment with no arguments.
 
 The first build downloads dependencies. Inference runs locally through the [Quarkus OpenAI-compatible client](https://docs.quarkiverse.io/quarkus-langchain4j/dev/openai-chat-model.html) at `http://localhost:9931/v1/`. No OpenAI account is needed. Set `LLM_API_KEY` only if you enabled authentication. Changing `LLM_BASE_URL` sends lab inputs to the selected server.
+
+## Check a lab
+
+From a lab folder, run `./mvnw test` without a model. Run `./mvnw package` after editing Java or configuration. Keep the same terminal so the lab can read `LLM_MODEL`. All orders, suppliers, payments and university records are fictional.
 
 ## References
 

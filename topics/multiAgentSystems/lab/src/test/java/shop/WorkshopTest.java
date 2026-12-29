@@ -67,4 +67,14 @@ class WorkshopTest {
         assertTrue(model.calls.getLast().messages().toString().contains("metres=499, rupees=95, arrival=Wednesday"));
         assertEquals(6, Offers.CASES.size());
     }
+
+    @Test void changingAChoiceIsNotAlwaysAnImprovement() {
+        var a = Buyer.Choice.A;
+        var b = Buyer.Choice.B;
+        assertEquals("correction", Lab.effect(b, a, b));
+        assertEquals("regression", Lab.effect(b, b, a));
+        assertEquals("changed but still wrong", Lab.effect(b, a, Buyer.Choice.HOLD));
+        assertEquals("still correct", Lab.effect(b, b, b));
+        assertEquals("still wrong", Lab.effect(b, a, a));
+    }
 }

@@ -64,4 +64,16 @@ class WorkshopTest {
         assertNull(new Counter.Label("KT-204", null, 24).size());
         assertEquals(24, new Counter.Draft(null, 24, null, null, "Which product and colour?").pieces());
     }
+
+    @Test void handoverDoesNotShareTheOldCounterHistory() {
+        model.calls.clear();
+        Lab.HANDOVER.forEach(t -> model.replies.add(AiMessage.from("""
+                {"item":null,"pieces":24,"colour":null,"deadline":null,"question":"Which item?"}
+                """)));
+        assertEquals(0, lab.run("handover"));
+        assertEquals(4, model.calls.size());
+        assertTrue(model.calls.get(1).messages().toString().contains("18 navy shirts"));
+        assertFalse(model.calls.get(2).messages().toString().contains("navy"));
+        assertTrue(model.calls.get(3).messages().toString().contains("Make that 24"));
+    }
 }

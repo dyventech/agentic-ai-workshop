@@ -17,6 +17,18 @@ The sentence gives you a quantity. To know which product changed, you need the r
 
 A transformer uses attention to combine information across tokens. A longer context gives the model more material to use. Important details can still be overlooked. The application controls which messages enter the request.
 
+## Why a new phone changes the answer
+
+In the [handover exercise](lab/README.md#a-hotel-changes-its-order), the counter and the phone receive exactly the same correction. The shop uses different conversation IDs for them.
+
+| Conversation | Evidence available | What the shop can write down |
+|---|---|---|
+| Counter | Original order and correction | 24 navy shirts for Friday |
+| Phone, first message | Correction alone | 24 pieces, other details unknown |
+| Phone, after the follow-up | Correction and product details | 24 navy shirts for Friday |
+
+The ID tells the application which messages to include. A different device only changes the history here because we deliberately give it a new ID.
+
 ## Experiments to revisit
 
 - **Corrections.** A changes ten red shirts to 24. B still wants six blue towels. A new ID starts with no prior turns. Starting fresh does not delete the earlier record.

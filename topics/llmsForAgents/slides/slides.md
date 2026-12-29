@@ -231,14 +231,39 @@ Discuss where to store evidence of a negotiated price. A missing claimedPrice ar
 
 ---
 
-# One more piece changes the bill
+# Why did the smaller order cost more?
 
-<div class="pair"><div class="ticket"><small>23 kurtis</small>23 × ₹245 = ₹5,635.00</div><div class="ticket yellow"><small>24 kurtis</small>24 × ₹245 × 0.95 = ₹5,586.00</div></div>
+<div class="bubble">We only need 23 shirts now. Why did the bill go up?</div>
 
-<div v-click class="note">The larger order costs ₹49 less. Confirm that the shop intended this threshold.</div>
+```sh
+java -jar target/quarkus-app/quarkus-run.jar dispute
+```
+
+<div class="pair">
+  <div class="ticket"><small>Original · 2 dozen</small>24 × ₹199.95 × 0.95<br><b>₹4,558.86</b></div>
+  <div class="ticket yellow"><small>Revised · 23 shirts</small>23 × ₹199.95<br><b>₹4,598.85</b></div>
+</div>
+
+<div class="note moss">Explain the ₹39.99 increase in one sentence to the hotel.</div>
 
 <!--
-Check 23, 24 and 25 with a test. The discount applies to the entire subtotal.
+Ask the room to predict the direction before running dispute. The discount applies to the whole subtotal at 24 pieces.
+-->
+
+---
+
+# The buyer forwards an old invoice
+
+<div class="bubble">Your old invoice says Rs 185 per shirt. Can we use that rate for 23 shirts?</div>
+
+<div class="workrows mt-7">
+  <div><b>Inspect the call</b><span>Did the model pass 185 as claimedPrice?</span></div>
+  <div><b>Check the tool</b><span>The current rate is ₹199.95. Look for REVIEW_PRICE and no total.</span></div>
+  <div><b>Explain the risk</b><span>What would the tool return if the model left out the old price?</span></div>
+</div>
+
+<!--
+The messages are separate quote requests. The calculator sees only its arguments. It cannot recover a missing price claim from the original message.
 -->
 
 ---
